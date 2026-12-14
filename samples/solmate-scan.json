@@ -1,0 +1,434 @@
+[
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/DSTestPlus.t.sol",
+  "line": 60,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-008",
+  "severity": "Low",
+  "title": "approve() race window surfaced to users",
+  "file": "solmate/src/test/ERC20.t.sol",
+  "line": 516,
+  "snippet": "function approve(address to, uint256 amount) public {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/LibString.t.sol",
+  "line": 66,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/LibString.t.sol",
+  "line": 86,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/LibString.t.sol",
+  "line": 99,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/LibString.t.sol",
+  "line": 111,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/utils/DSTestPlus.sol",
+  "line": 20,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-008",
+  "severity": "Low",
+  "title": "approve() race window surfaced to users",
+  "file": "solmate/src/test/utils/weird-tokens/MissingReturnToken.sol",
+  "line": 46,
+  "snippet": "function approve(address spender, uint256 amount) public virtual {"
+ },
+ {
+  "rule": "SOL-008",
+  "severity": "Low",
+  "title": "approve() race window surfaced to users",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsFalseToken.sol",
+  "line": 46,
+  "snippet": "function approve(address, uint256) public virtual returns (bool) {"
+ },
+ {
+  "rule": "SOL-008",
+  "severity": "Low",
+  "title": "approve() race window surfaced to users",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsGarbageToken.sol",
+  "line": 52,
+  "snippet": "function approve(address spender, uint256 amount) public virtual {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsGarbageToken.sol",
+  "line": 59,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsGarbageToken.sol",
+  "line": 77,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsGarbageToken.sol",
+  "line": 103,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-008",
+  "severity": "Low",
+  "title": "approve() race window surfaced to users",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsTooLittleToken.sol",
+  "line": 46,
+  "snippet": "function approve(address, uint256) public virtual {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsTooLittleToken.sol",
+  "line": 47,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsTooLittleToken.sol",
+  "line": 54,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsTooLittleToken.sol",
+  "line": 65,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-008",
+  "severity": "Low",
+  "title": "approve() race window surfaced to users",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsTooMuchToken.sol",
+  "line": 46,
+  "snippet": "function approve(address spender, uint256 amount) public virtual {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsTooMuchToken.sol",
+  "line": 51,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsTooMuchToken.sol",
+  "line": 68,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsTooMuchToken.sol",
+  "line": 93,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-008",
+  "severity": "Low",
+  "title": "approve() race window surfaced to users",
+  "file": "solmate/src/test/utils/weird-tokens/ReturnsTwoToken.sol",
+  "line": 46,
+  "snippet": "function approve(address, uint256) public virtual returns (uint256) {"
+ },
+ {
+  "rule": "SOL-008",
+  "severity": "Low",
+  "title": "approve() race window surfaced to users",
+  "file": "solmate/src/test/utils/weird-tokens/RevertingToken.sol",
+  "line": 46,
+  "snippet": "function approve(address, uint256) public virtual {"
+ },
+ {
+  "rule": "SOL-008",
+  "severity": "Low",
+  "title": "approve() race window surfaced to users",
+  "file": "solmate/src/tokens/ERC20.sol",
+  "line": 68,
+  "snippet": "function approve(address spender, uint256 amount) public virtual returns (bool) {"
+ },
+ {
+  "rule": "SOL-008",
+  "severity": "Low",
+  "title": "approve() race window surfaced to users",
+  "file": "solmate/src/tokens/ERC6909.sol",
+  "line": 65,
+  "snippet": "function approve("
+ },
+ {
+  "rule": "SOL-008",
+  "severity": "Low",
+  "title": "approve() race window surfaced to users",
+  "file": "solmate/src/tokens/ERC721.sol",
+  "line": 66,
+  "snippet": "function approve(address spender, uint256 id) public virtual {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/CREATE3.sol",
+  "line": 46,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/FixedPointMathLib.sol",
+  "line": 42,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/FixedPointMathLib.sol",
+  "line": 59,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/FixedPointMathLib.sol",
+  "line": 77,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/FixedPointMathLib.sol",
+  "line": 166,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/FixedPointMathLib.sol",
+  "line": 231,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/FixedPointMathLib.sol",
+  "line": 240,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/FixedPointMathLib.sol",
+  "line": 249,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/LibString.sol",
+  "line": 15,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/LibString.sol",
+  "line": 31,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/MerkleProofLib.sol",
+  "line": 14,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SSTORE2.sol",
+  "line": 38,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SSTORE2.sol",
+  "line": 84,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SafeTransferLib.sol",
+  "line": 18,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SafeTransferLib.sol",
+  "line": 39,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SafeTransferLib.sol",
+  "line": 71,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SafeTransferLib.sol",
+  "line": 102,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SignedWadMath.sol",
+  "line": 11,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SignedWadMath.sol",
+  "line": 22,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SignedWadMath.sol",
+  "line": 33,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SignedWadMath.sol",
+  "line": 42,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SignedWadMath.sol",
+  "line": 52,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SignedWadMath.sol",
+  "line": 60,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SignedWadMath.sol",
+  "line": 86,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SignedWadMath.sol",
+  "line": 146,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SignedWadMath.sol",
+  "line": 175,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SignedWadMath.sol",
+  "line": 212,
+  "snippet": "assembly {"
+ },
+ {
+  "rule": "SOL-010",
+  "severity": "Low",
+  "title": "inline assembly present (review by hand)",
+  "file": "solmate/src/utils/SignedWadMath.sol",
+  "line": 241,
+  "snippet": "assembly {"
+ }
+]

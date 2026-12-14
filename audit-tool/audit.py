@@ -4,7 +4,7 @@ Detectors run on source text, so the tool works with no node/solc install. Each
 finding carries file, line, rule id, severity and the matched snippet; output is
 Markdown or SARIF.
 """
-import argparse, json, re, sys
+import argparse, json, os, re, sys
 
 RULES = {
     "SOL-001": ("High", "tx.origin used for authorization", re.compile(r"tx\.origin")),
@@ -31,7 +31,7 @@ def _scan_ecrecover(text, lines):
     """ecrecover with no zero-address comparison nearby returns address(0) on bad input."""
     hits = []
     for m in EC.finditer(text):
-        window = text[m.start():m.start() + 240]
+        window = text[m.start():m.start() + 1200]
         if ZERO.search(window):
             continue
         line = text.count("\n", 0, m.start()) + 1
@@ -56,7 +56,57 @@ def _scan_unprotected_initializer(text, lines):
     return hits
 
 
+def strip_comments(text):
+    """Blank out // and /* */ comments while preserving offsets and newlines.
+
+    Without this, doc comments like \"sets tx.origin to ...\" fire SOL-001 and every
+    `assembly {` mentioned in prose becomes a finding. Length is preserved so line
+    numbers stay correct.
+    """
+    out = list(text)
+    i, n = 0, len(text)
+    in_line = in_block = False
+    quote = None
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if in_line:
+            if ch == "\n":
+                in_line = False
+            else:
+                out[i] = " "
+        elif in_block:
+            if ch == "*" and nxt == "/":
+                out[i] = out[i + 1] = " "
+                in_block = False
+                i += 2
+                continue
+            if ch != "\n":
+                out[i] = " "
+        elif quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch == "/" and nxt == "/":
+            out[i] = out[i + 1] = " "
+            in_line = True
+            i += 2
+            continue
+        elif ch == "/" and nxt == "*":
+            out[i] = out[i + 1] = " "
+            in_block = True
+            i += 2
+            continue
+        elif ch in ("'", '"'):
+            quote = ch
+        i += 1
+    return "".join(out)
+
+
 def scan(path, text):
+    text = strip_comments(text)
     out = []
     lines = text.splitlines()
     for rid, (sev, title, rx) in RULES.items():
@@ -91,6 +141,21 @@ def to_sarif(findings):
                      "locations": [{"physicalLocation": {"artifactLocation": {"uri": f["file"]},
                      "region": {"startLine": f["line"]}}}]} for f in findings]}]}, indent=2)
 
+def expand(paths):
+    """Expand directories to their .sol files (recursive, sorted, skip ./lib & node_modules)."""
+    out = []
+    for p in paths:
+        if not os.path.isdir(p):
+            out.append(p)
+            continue
+        for root, dirs, files in os.walk(p):
+            dirs[:] = sorted(d for d in dirs if d not in ("lib", "node_modules", "cache", "out"))
+            for name in sorted(files):
+                if name.endswith(".sol"):
+                    out.append(os.path.join(root, name))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="audit")
     ap.add_argument("paths", nargs="+")
@@ -98,8 +163,9 @@ def main(argv=None):
     a = ap.parse_args(argv)
     findings = []
     for p in a.paths:
-        with open(p, encoding="utf-8") as fh:
-            findings.extend(scan(p, fh.read()))
+        for f in expand([p]):
+            with open(f, encoding="utf-8", errors="ignore") as fh:
+                findings.extend(scan(f, fh.read()))
     if a.format == "json":
         print(json.dumps(findings, indent=2))
     elif a.format == "sarif":
