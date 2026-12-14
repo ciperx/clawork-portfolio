@@ -10,6 +10,7 @@ publication.
 |---|---|---|
 | `holders_rpc.py` | Rebuilds a holder ranking straight from `Transfer` logs over any EVM JSON-RPC, with explicit block window | USDC on Base, 600 blocks → **3,749 transfers, 536 addresses**, top holder 172,515.12 USDC (15.8%) |
 | `holders.py` | Same report from a Blockscout v2 indexer when one is reachable | kept for chains where an indexer is not Cloudflare-gated |
+| `samples/holders-usdc-base.html` | Committed output of the run below, so a poster can open the deliverable without executing anything | USDC on Base, 1,200 blocks → **7,261 transfers, 847 addresses**, rendering 15 ranked rows |
 
 ```bash
 python3 dashboard/holders_rpc.py --token 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 \
